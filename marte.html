@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marte — Atlas Planetário Retrofuturista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#f4ebd0" stroke-width="1.5" stroke-dasharray="4 3" />
+            <ellipse cx="20" cy="20" rx="16" ry="6" transform="rotate(-22 20 20)" stroke="#f26b38" stroke-width="2.2" />
+            <circle cx="20" cy="20" r="6" fill="#7cc6fe" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">EDIÇÃO RETROFUTURISTA // 1969-2099</span>
+          <span class="brand-title">ATLAS PLANETÁRIO</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#planetas">Catálogo</a>
+        <a href="marte.html" class="nav-active">Marte</a>
+        <a href="saturno.html">Saturno</a>
+        <a href="netuno.html">Netuno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="planet-experience planet-page-main">
+    <div class="experience-topbar">
+      <div class="container topbar-inner">
+        <a href="index.html#planetas" class="btn-back">← Voltar ao Catálogo</a>
+        <div class="wheel-switcher" aria-label="Roda de planetas">
+          <a href="mercurio.html" class="wheel-btn">Mercúrio</a>
+          <a href="venus.html" class="wheel-btn">Vênus</a>
+          <a href="terra.html" class="wheel-btn">Terra</a>
+          <a href="marte.html" class="wheel-btn active">Marte</a>
+          <a href="jupiter.html" class="wheel-btn">Júpiter</a>
+          <a href="saturno.html" class="wheel-btn">Saturno</a>
+          <a href="urano.html" class="wheel-btn">Urano</a>
+          <a href="netuno.html" class="wheel-btn">Netuno</a>
+          <a href="plutao.html" class="wheel-btn">Plutão</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="planet-fixed-stage">
+      <div id="planet-hero-stage" class="planet-hero-stage">
+        <div class="planet-enter-right">
+          <div id="planet-3d-mount" class="planet-3d-mount" data-planet="marte" aria-label="Esfera 3D de Marte girando"></div>
+        </div>
+        <div class="planet-stage-caption">
+          <span class="mono-tag">PLANETA 04 // ROCHOSO</span>
+          <h1>Marte</h1>
+          <p>O Planeta Vermelho</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="planet-intro-spacer">
+      <span class="scroll-cue">ROLE PARA BAIXO PARA LER SOBRE MARTE ↓</span>
+    </div>
+
+    <div class="container planet-slides-wrap">
+      <div class="planet-slides-column">
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 01 // VISÃO GERAL</span>
+            <span class="slide-index">01</span>
+          </div>
+          <h3>Um deserto de ferro e cânions</h3>
+          <p>
+            Marte é um planeta rochoso frio, com atmosfera fina composta principalmente por dióxido de carbono. Sua cor laranja-avermelhada vem do óxido de ferro presente em sua poeira e rochas. Evidências geológicas mostram que ele já abrigou rios e lagos no passado.
+          </p>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 02 // EM NÚMEROS</span>
+            <span class="slide-index">02</span>
+          </div>
+          <h3>Dados orbitais e clima</h3>
+          <p>Um dia em Marte dura quase o mesmo que na Terra, mas o ano marciano leva quase o dobro do tempo terrestre.</p>
+          <div class="slide-metrics">
+            <div class="metric-box">
+              <span>Duração do Dia</span>
+              <strong>24h 37min</strong>
+            </div>
+            <div class="metric-box">
+              <span>Duração do Ano</span>
+              <strong>687 dias</strong>
+            </div>
+            <div class="metric-box">
+              <span>Temperatura Média</span>
+              <strong>-65 °C</strong>
+            </div>
+            <div class="metric-box">
+              <span>Gravidade</span>
+              <strong>38% da Terra</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 03 // GEOGRAFIA E MISSÕES</span>
+            <span class="slide-index">03</span>
+          </div>
+          <h3>Vulcões gigantes e rovers da NASA</h3>
+          <p>
+            Marte abriga o <strong>Monte Olimpo</strong> (três vezes mais alto que o Everest) e o gigantesco sistema de cânions <strong>Valles Marineris</strong>. Foi explorado de perto pelos rovers <em>Curiosity</em> e <em>Perseverance</em>, além do helicóptero <em>Ingenuity</em>.
+          </p>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 04 // CURIOSIDADE DE CAMPO</span>
+            <span class="slide-index">04</span>
+          </div>
+          <h3>Pôr do sol azulado</h3>
+          <p>
+            Enquanto o céu diurno de Marte tem tons alaranjados pela poeira fina em suspensão, o pôr do sol visto da superfície marciana ganha um tom azulado ao redor do disco solar.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Atlas Planetário // Marte</strong>
+        <p>Use a roda acima para girar para Saturno ou Netuno.</p>
+      </div>
+      <a href="saturno.html" class="back-top">Próximo: Saturno →</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+  <script src="planet-textures.js"></script>
+  <script src="planet-3d.js"></script>
+</body>
+</html>

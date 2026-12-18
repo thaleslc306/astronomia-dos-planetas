@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netuno — Atlas Planetário Retrofuturista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#f4ebd0" stroke-width="1.5" stroke-dasharray="4 3" />
+            <ellipse cx="20" cy="20" rx="16" ry="6" transform="rotate(-22 20 20)" stroke="#f26b38" stroke-width="2.2" />
+            <circle cx="20" cy="20" r="6" fill="#7cc6fe" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">EDIÇÃO RETROFUTURISTA // 1969-2099</span>
+          <span class="brand-title">ATLAS PLANETÁRIO</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#planetas">Catálogo</a>
+        <a href="marte.html">Marte</a>
+        <a href="saturno.html">Saturno</a>
+        <a href="netuno.html" class="nav-active">Netuno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="planet-experience planet-page-main">
+    <div class="experience-topbar">
+      <div class="container topbar-inner">
+        <a href="index.html#planetas" class="btn-back">← Voltar ao Catálogo</a>
+        <div class="wheel-switcher" aria-label="Roda de planetas">
+          <a href="mercurio.html" class="wheel-btn">Mercúrio</a>
+          <a href="venus.html" class="wheel-btn">Vênus</a>
+          <a href="terra.html" class="wheel-btn">Terra</a>
+          <a href="marte.html" class="wheel-btn">Marte</a>
+          <a href="jupiter.html" class="wheel-btn">Júpiter</a>
+          <a href="saturno.html" class="wheel-btn">Saturno</a>
+          <a href="urano.html" class="wheel-btn">Urano</a>
+          <a href="netuno.html" class="wheel-btn active">Netuno</a>
+          <a href="plutao.html" class="wheel-btn">Plutão</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="planet-fixed-stage">
+      <div id="planet-hero-stage" class="planet-hero-stage">
+        <div class="planet-enter-right">
+          <div id="planet-3d-mount" class="planet-3d-mount" data-planet="netuno" aria-label="Esfera 3D de Netuno girando"></div>
+        </div>
+        <div class="planet-stage-caption">
+          <span class="mono-tag">PLANETA 08 // GIGANTE DE GELO</span>
+          <h1>Netuno</h1>
+          <p>O Gigante de Gelo Azul</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="planet-intro-spacer">
+      <span class="scroll-cue">ROLE PARA BAIXO PARA LER SOBRE NETUNO ↓</span>
+    </div>
+
+    <div class="container planet-slides-wrap">
+      <div class="planet-slides-column">
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 01 // VISÃO GERAL</span>
+            <span class="slide-index">01</span>
+          </div>
+          <h3>O mundo azul nos confins do Sol</h3>
+          <p>
+            Netuno é o planeta principal mais distante do Sol. Formado por água, amônia e metano sobre um núcleo rochoso, ele ganha sua cor azul intensa porque o metano atmosférico absorve a luz vermelha.
+          </p>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 02 // EM NÚMEROS</span>
+            <span class="slide-index">02</span>
+          </div>
+          <h3>Frio extremo e ventos supersônicos</h3>
+          <p>Netuno recebe muito pouca luz solar e registra os ventos mais rápidos entre todos os planetas do Sistema Solar.</p>
+          <div class="slide-metrics">
+            <div class="metric-box">
+              <span>Duração do Dia</span>
+              <strong>16h 06min</strong>
+            </div>
+            <div class="metric-box">
+              <span>Duração do Ano</span>
+              <strong>165 anos</strong>
+            </div>
+            <div class="metric-box">
+              <span>Temperatura Média</span>
+              <strong>-200 °C</strong>
+            </div>
+            <div class="metric-box">
+              <span>Ventos Máximos</span>
+              <strong>2.100 km/h</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 03 // DESCOBERTA E MISSÕES</span>
+            <span class="slide-index">03</span>
+          </div>
+          <h3>Encontrado pela matemática e Voyager 2</h3>
+          <p>
+            Foi o primeiro planeta previsto por cálculos matemáticos antes de ser observado por telescópio em 1846. Apenas a sonda <strong>Voyager 2</strong> da NASA passou perto dele, em agosto de 1989.
+          </p>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 04 // CURIOSIDADE DE CAMPO</span>
+            <span class="slide-index">04</span>
+          </div>
+          <h3>Tritão em órbita retrógrada</h3>
+          <p>
+            Sua maior lua, <strong>Tritão</strong>, gira na direção oposta à rotação de Netuno, indicando que provavelmente foi um objeto do Cinturão de Kuiper capturado pela gravidade do planeta.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Atlas Planetário // Netuno</strong>
+        <p>Use a roda acima para girar para Marte ou Saturno.</p>
+      </div>
+      <a href="marte.html" class="back-top">Próximo: Marte →</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+  <script src="planet-textures.js"></script>
+  <script src="planet-3d.js"></script>
+</body>
+</html>

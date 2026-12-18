@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Retrofuturista — Guia Completo do Sistema Solar</title>
+  <meta name="description" content="Guia retrofuturista inspirado na NASA com todos os 8 planetas do Sistema Solar mais o planeta anão Plutão." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#f4ebd0" stroke-width="1.5" stroke-dasharray="4 3" />
+            <ellipse cx="20" cy="20" rx="16" ry="6" transform="rotate(-22 20 20)" stroke="#f26b38" stroke-width="2.2" />
+            <circle cx="20" cy="20" r="6" fill="#7cc6fe" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">EDIÇÃO RETROFUTURISTA // SISTEMA SOLAR</span>
+          <span class="brand-title">ATLAS PLANETÁRIO</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#planetas">Catálogo (9 Mundos)</a>
+        <a href="#comparativo">Comparativo</a>
+        <a href="#calculadora">Simulador</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- INÍCIO / APRESENTAÇÃO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="retro-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            GUIA ESPACIAL RETROFUTURISTA // INSPIRADO NA NASA
+          </div>
+          <h1>Explore todo o nosso <span>Sistema Solar</span></h1>
+          <p class="lead">
+            <strong>O que é este site?</strong> Este é um guia interativo de astronomia inspirado nos manuais espaciais da NASA com estética retrofuturista. Aqui você explora os <strong>8 planetas</strong> do Sistema Solar — Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano e Netuno — além do planeta anão <strong>Plutão</strong>.
+          </p>
+          <p class="sub-lead">
+            No <strong>Catálogo</strong> abaixo você pode buscar qualquer mundo pelo nome ou filtrar por categoria. Ao abrir a página de um planeta, o globo 3D entra em destaque girando continuamente enquanto você lê os slides de informações.
+          </p>
+          <div class="hero-actions">
+            <a href="#planetas" class="btn btn-orange">Explorar Catálogo ↓</a>
+            <a href="#comparativo" class="btn btn-cream">Ver Comparativo</a>
+          </div>
+        </div>
+
+        <div class="hero-retro-card">
+          <div class="retro-card-header">
+            <span>SISTEMA DE NAVEGAÇÃO</span>
+            <span>9 MUNDOS ATIVOS</span>
+          </div>
+          <ul class="retro-checklist">
+            <li>
+              <span class="check-num">01</span>
+              <div>
+                <strong>Início &amp; Apresentação</strong>
+                <p>Conheça a proposta do atlas espacial inspirado nos guias da NASA.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-num">02</span>
+              <div>
+                <strong>Catálogo com Busca</strong>
+                <p>Pesquise entre os 8 planetas e Plutão ou filtre por tipo.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-num">03</span>
+              <div>
+                <strong>Páginas Individuais em 3D</strong>
+                <p>Cada mundo tem sua própria página com globo girando e slides detalhados.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE PLANETAS COM BUSCA -->
+    <section id="planetas" class="planets-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="mono-tag">CATÁLOGO ESPACIAL // 8 PLANETAS + PLUTÃO</span>
+          <h2>Planetas</h2>
+          <p>Busque pelo nome do mundo ou clique em um cartão para abrir sua página dedicada.</p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="search-box">
+            <label for="planet-search" class="sr-only">Buscar planeta</label>
+            <input
+              type="search"
+              id="planet-search"
+              placeholder="Buscar planeta (ex: Mercúrio, Terra, Júpiter, Plutão...)"
+              autocomplete="off"
+            />
+          </div>
+          <div class="filter-chips" role="group" aria-label="Filtrar por tipo de planeta">
+            <button type="button" class="filter-chip active" data-filter="todos">Todos (9)</button>
+            <button type="button" class="filter-chip" data-filter="rochoso">Rochoso</button>
+            <button type="button" class="filter-chip" data-filter="gasoso">Gigante Gasoso</button>
+            <button type="button" class="filter-chip" data-filter="gelo">Gigante de Gelo</button>
+            <button type="button" class="filter-chip" data-filter="anao">Planeta Anão</button>
+          </div>
+        </div>
+
+        <div class="planet-wheel-grid" id="catalog-grid">
+          <a href="mercurio.html" class="planet-card" data-name="mercurio mercúrio rochoso crateras sol" data-type="rochoso">
+            <div class="planet-card-ring">
+              <img src="assets/mercurio.jpg" alt="Ilustração retrofuturista de Mercúrio" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">01 // ROCHOSO</span>
+              <h3>Mercúrio</h3>
+              <p>O menor planeta e o mais próximo do Sol, marcado por crateras extremas.</p>
+              <span class="card-cta">Abrir página de Mercúrio →</span>
+            </div>
+          </a>
+
+          <a href="venus.html" class="planet-card" data-name="venus vênus rochoso quente nuvens" data-type="rochoso">
+            <div class="planet-card-ring">
+              <img src="assets/venus.jpg" alt="Ilustração retrofuturista de Vênus" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">02 // ROCHOSO</span>
+              <h3>Vênus</h3>
+              <p>O planeta mais quente do Sistema Solar, envolto em nuvens espessas e densas.</p>
+              <span class="card-cta">Abrir página de Vênus →</span>
+            </div>
+          </a>
+
+          <a href="terra.html" class="planet-card" data-name="terra rochoso agua vida azul" data-type="rochoso">
+            <div class="planet-card-ring">
+              <img src="assets/terra.jpg" alt="Ilustração retrofuturista da Terra" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">03 // ROCHOSO</span>
+              <h3>Terra</h3>
+              <p>Nosso planeta oceânico, o único mundo conhecido a abrigar vida.</p>
+              <span class="card-cta">Abrir página da Terra →</span>
+            </div>
+          </a>
+
+          <a href="marte.html" class="planet-card" data-name="marte planeta vermelho rochoso telúrico" data-type="rochoso">
+            <div class="planet-card-ring">
+              <img src="assets/marte.jpg" alt="Ilustração retrofuturista de Marte" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">04 // ROCHOSO</span>
+              <h3>Marte</h3>
+              <p>O planeta vermelho de cânions colossais, poeira de ferro e antigos rios.</p>
+              <span class="card-cta">Abrir página de Marte →</span>
+            </div>
+          </a>
+
+          <a href="jupiter.html" class="planet-card" data-name="jupiter júpiter gigante gasoso mancha vermelha" data-type="gasoso">
+            <div class="planet-card-ring">
+              <img src="assets/jupiter.jpg" alt="Ilustração retrofuturista de Júpiter" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">05 // GIGANTE GASOSO</span>
+              <h3>Júpiter</h3>
+              <p>O rei dos planetas, famoso pelas faixas turbulentas e a Grande Mancha Vermelha.</p>
+              <span class="card-cta">Abrir página de Júpiter →</span>
+            </div>
+          </a>
+
+          <a href="saturno.html" class="planet-card" data-name="saturno aneis anéis gigante gasoso" data-type="gasoso">
+            <div class="planet-card-ring">
+              <img src="assets/saturno.jpg" alt="Ilustração retrofuturista de Saturno" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">06 // GIGANTE GASOSO</span>
+              <h3>Saturno</h3>
+              <p>O senhor dos anéis de gelo e rocha, cercado por mais de cem luas.</p>
+              <span class="card-cta">Abrir página de Saturno →</span>
+            </div>
+          </a>
+
+          <a href="urano.html" class="planet-card" data-name="urano gigante de gelo inclinado aneis" data-type="gelo">
+            <div class="planet-card-ring">
+              <img src="assets/urano.jpg" alt="Ilustração retrofuturista de Urano" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">07 // GIGANTE DE GELO</span>
+              <h3>Urano</h3>
+              <p>Um gigante de gelo azul-celeste que gira inclinado de lado em sua órbita.</p>
+              <span class="card-cta">Abrir página de Urano →</span>
+            </div>
+          </a>
+
+          <a href="netuno.html" class="planet-card" data-name="netuno azul gigante de gelo ventos" data-type="gelo">
+            <div class="planet-card-ring">
+              <img src="assets/netuno.jpg" alt="Ilustração retrofuturista de Netuno" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">08 // GIGANTE DE GELO</span>
+              <h3>Netuno</h3>
+              <p>O mundo azul profundo varrido pelos ventos supersônicos mais fortes.</p>
+              <span class="card-cta">Abrir página de Netuno →</span>
+            </div>
+          </a>
+
+          <a href="plutao.html" class="planet-card" data-name="plutao plutão planeta anao anão gelo coracao" data-type="anao">
+            <div class="planet-card-ring">
+              <img src="assets/plutao.jpg" alt="Ilustração retrofuturista de Plutão" />
+            </div>
+            <div class="planet-card-body">
+              <span class="mono-tag">09 // PLANETA ANÃO</span>
+              <h3>Plutão</h3>
+              <p>O famoso planeta anão do Cinturão de Kuiper, com sua planície em forma de coração.</p>
+              <span class="card-cta">Abrir página de Plutão →</span>
+            </div>
+          </a>
+        </div>
+
+        <p id="catalog-empty" class="catalog-empty hidden">
+          Nenhum mundo encontrado para essa busca. Tente buscar por <strong>Mercúrio</strong>, <strong>Terra</strong>, <strong>Júpiter</strong> ou <strong>Plutão</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- COMPARATIVO + SIMULADOR -->
+    <section id="comparativo" class="comparison-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="mono-tag">PAINEL DE TELEMETRIA</span>
+          <h2>Comparativo Rápido</h2>
+          <p>Compare todos os 8 planetas e o planeta anão Plutão em distância, tempo e temperatura.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Mundo</th>
+                <th>Tipo</th>
+                <th>Distância do Sol</th>
+                <th>Duração do Dia</th>
+                <th>Duração do Ano</th>
+                <th>Temperatura</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="mercurio.html" class="table-link"><strong>Mercúrio</strong></a></td>
+                <td>Rochoso</td>
+                <td>58 milhões km</td>
+                <td>58,6 dias</td>
+                <td>88 dias</td>
+                <td>167 °C</td>
+              </tr>
+              <tr>
+                <td><a href="venus.html" class="table-link"><strong>Vênus</strong></a></td>
+                <td>Rochoso</td>
+                <td>108 milhões km</td>
+                <td>243 dias</td>
+                <td>225 dias</td>
+                <td>464 °C</td>
+              </tr>
+              <tr>
+                <td><a href="terra.html" class="table-link"><strong>Terra</strong></a> <span class="badge-ref">Ref.</span></td>
+                <td>Rochoso</td>
+                <td>150 milhões km</td>
+                <td>24h</td>
+                <td>365 dias</td>
+                <td>15 °C</td>
+              </tr>
+              <tr>
+                <td><a href="marte.html" class="table-link"><strong>Marte</strong></a></td>
+                <td>Rochoso</td>
+                <td>228 milhões km</td>
+                <td>24h 37min</td>
+                <td>687 dias</td>
+                <td>-65 °C</td>
+              </tr>
+              <tr>
+                <td><a href="jupiter.html" class="table-link"><strong>Júpiter</strong></a></td>
+                <td>Gigante Gasoso</td>
+                <td>778 milhões km</td>
+                <td>9h 55min</td>
+                <td>11,9 anos</td>
+                <td>-110 °C</td>
+              </tr>
+              <tr>
+                <td><a href="saturno.html" class="table-link"><strong>Saturno</strong></a></td>
+                <td>Gigante Gasoso</td>
+                <td>1,43 bilhão km</td>
+                <td>10h 33min</td>
+                <td>29,4 anos</td>
+                <td>-140 °C</td>
+              </tr>
+              <tr>
+                <td><a href="urano.html" class="table-link"><strong>Urano</strong></a></td>
+                <td>Gigante de Gelo</td>
+                <td>2,87 bilhões km</td>
+                <td>17h 14min</td>
+                <td>84 anos</td>
+                <td>-195 °C</td>
+              </tr>
+              <tr>
+                <td><a href="netuno.html" class="table-link"><strong>Netuno</strong></a></td>
+                <td>Gigante de Gelo</td>
+                <td>4,50 bilhões km</td>
+                <td>16h 06min</td>
+                <td>165 anos</td>
+                <td>-200 °C</td>
+              </tr>
+              <tr>
+                <td><a href="plutao.html" class="table-link"><strong>Plutão</strong></a></td>
+                <td>Planeta Anão</td>
+                <td>5,91 bilhões km</td>
+                <td>6,4 dias</td>
+                <td>248 anos</td>
+                <td>-229 °C</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="calculadora" class="calculator-card">
+          <div class="calc-header">
+            <span class="mono-tag">COMPUTADOR DE BORDO</span>
+            <h3>Seu Peso e Idade pelo Sistema Solar</h3>
+            <p>Informe seu peso e idade na Terra para calcular os valores nos outros 8 mundos.</p>
+          </div>
+
+          <div class="calc-inputs">
+            <label class="input-group">
+              <span>Seu peso na Terra (kg)</span>
+              <input type="number" id="earth-weight" value="70" min="1" max="500" />
+            </label>
+            <label class="input-group">
+              <span>Sua idade na Terra (anos)</span>
+              <input type="number" id="earth-age" value="25" min="1" max="150" />
+            </label>
+          </div>
+
+          <div class="calc-results calc-results-8">
+            <div class="result-tile">
+              <span class="result-name">Mercúrio</span>
+              <span class="result-weight" id="res-mercury-weight">26,6 kg</span>
+              <span class="result-age" id="res-mercury-age">103,8 anos mercurianos</span>
+            </div>
+            <div class="result-tile">
+              <span class="result-name">Vênus</span>
+              <span class="result-weight" id="res-venus-weight">63,7 kg</span>
+              <span class="result-age" id="res-venus-age">40,6 anos venusianos</span>
+            </div>
+            <div class="result-tile">
+              <span class="result-name">Marte</span>
+              <span class="result-weight" id="res-mars-weight">26,6 kg</span>
+              <span class="result-age" id="res-mars-age">13,3 anos marcianos</span>
+            </div>
+            <div class="result-tile">
+              <span class="result-name">Júpiter</span>
+              <span class="result-weight" id="res-jupiter-weight">163,8 kg</span>
+              <span class="result-age" id="res-jupiter-age">2,1 anos jovianos</span>
+            </div>
+            <div class="result-tile">
+              <span class="result-name">Saturno</span>
+              <span class="result-weight" id="res-saturn-weight">74,9 kg</span>
+              <span class="result-age" id="res-saturn-age">0,85 anos saturnianos</span>
+            </div>
+            <div class="result-tile">
+              <span class="result-name">Urano</span>
+              <span class="result-weight" id="res-uranus-weight">62,3 kg</span>
+              <span class="result-age" id="res-uranus-age">0,30 anos uranianos</span>
+            </div>
+            <div class="result-tile">
+              <span class="result-name">Netuno</span>
+              <span class="result-weight" id="res-neptune-weight">79,8 kg</span>
+              <span class="result-age" id="res-neptune-age">0,15 anos netunianos</span>
+            </div>
+            <div class="result-tile">
+              <span class="result-name">Plutão (Anão)</span>
+              <span class="result-weight" id="res-pluto-weight">4,2 kg</span>
+              <span class="result-age" id="res-pluto-age">0,10 anos plutonianos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Atlas Planetário // Sistema Solar Completo</strong>
+        <p>8 planetas + planeta anão Plutão • Paleta azul noite, creme, laranja e azul claro.</p>
+      </div>
+      <a href="#inicio" class="back-top">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

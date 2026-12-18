@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Júpiter — Atlas Planetário Retrofuturista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#f4ebd0" stroke-width="1.5" stroke-dasharray="4 3" />
+            <ellipse cx="20" cy="20" rx="16" ry="6" transform="rotate(-22 20 20)" stroke="#f26b38" stroke-width="2.2" />
+            <circle cx="20" cy="20" r="6" fill="#7cc6fe" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">EDIÇÃO RETROFUTURISTA // SISTEMA SOLAR</span>
+          <span class="brand-title">ATLAS PLANETÁRIO</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html#inicio">Início</a>
+        <a href="index.html#planetas">Catálogo</a>
+        <a href="index.html#comparativo">Comparativo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="planet-experience planet-page-main">
+    <div class="experience-topbar">
+      <div class="container topbar-inner">
+        <a href="index.html#planetas" class="btn-back">← Voltar ao Catálogo</a>
+        <div class="wheel-switcher" aria-label="Roda de planetas">
+          <a href="mercurio.html" class="wheel-btn">Mercúrio</a>
+          <a href="venus.html" class="wheel-btn">Vênus</a>
+          <a href="terra.html" class="wheel-btn">Terra</a>
+          <a href="marte.html" class="wheel-btn">Marte</a>
+          <a href="jupiter.html" class="wheel-btn active">Júpiter</a>
+          <a href="saturno.html" class="wheel-btn">Saturno</a>
+          <a href="urano.html" class="wheel-btn">Urano</a>
+          <a href="netuno.html" class="wheel-btn">Netuno</a>
+          <a href="plutao.html" class="wheel-btn">Plutão</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="planet-fixed-stage">
+      <div id="planet-hero-stage" class="planet-hero-stage">
+        <div class="planet-enter-right">
+          <div id="planet-3d-mount" class="planet-3d-mount" data-planet="jupiter" aria-label="Esfera 3D de Júpiter girando"></div>
+        </div>
+        <div class="planet-stage-caption">
+          <span class="mono-tag">PLANETA 05 // GIGANTE GASOSO</span>
+          <h1>Júpiter</h1>
+          <p>O Rei dos Planetas</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="planet-intro-spacer">
+      <span class="scroll-cue">ROLE PARA BAIXO PARA LER SOBRE JÚPITER ↓</span>
+    </div>
+
+    <div class="container planet-slides-wrap">
+      <div class="planet-slides-column">
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 01 // VISÃO GERAL</span>
+            <span class="slide-index">01</span>
+          </div>
+          <h3>O maior planeta do Sistema Solar</h3>
+          <p>
+            Júpiter tem mais do que o dobro da massa de todos os outros planetas juntos. É um gigante gasoso composto principalmente de hidrogênio e hélio, coberto por faixas coloridas de nuvens e tempestades colossais.
+          </p>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 02 // EM NÚMEROS</span>
+            <span class="slide-index">02</span>
+          </div>
+          <h3>O dia mais curto de todos</h3>
+          <p>Apesar de gigantesco, Júpiter gira mais rápido do que qualquer outro planeta.</p>
+          <div class="slide-metrics">
+            <div class="metric-box">
+              <span>Duração do Dia</span>
+              <strong>9h 55min</strong>
+            </div>
+            <div class="metric-box">
+              <span>Duração do Ano</span>
+              <strong>11,9 anos</strong>
+            </div>
+            <div class="metric-box">
+              <span>Temperatura Média</span>
+              <strong>-110 °C</strong>
+            </div>
+            <div class="metric-box">
+              <span>Luas Confirmadas</span>
+              <strong>95 luas</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 03 // TEMPESTADE E MISSÕES</span>
+            <span class="slide-index">03</span>
+          </div>
+          <h3>A Grande Mancha Vermelha e sonda Juno</h3>
+          <p>
+            Sua famosa <strong>Grande Mancha Vermelha</strong> é um furacão maior que a Terra que dura há séculos. Hoje, a missão <em>Juno</em> da NASA estuda sua atmosfera profunda.
+          </p>
+        </article>
+
+        <article class="info-slide">
+          <div class="slide-header">
+            <span class="mono-tag">SLIDE 04 // CURIOSIDADE DE CAMPO</span>
+            <span class="slide-index">04</span>
+          </div>
+          <h3>Luas galileanas</h3>
+          <p>
+            Suas quatro maiores luas — Io, Europa, Ganimedes e Calisto — foram descobertas por Galileu em 1610; Europa esconde um oceano líquido sob sua crosta de gelo.
+          </p>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Atlas Planetário // Júpiter</strong>
+        <p>Use a roda acima para explorar os outros mundos.</p>
+      </div>
+      <a href="saturno.html" class="back-top">Próximo: Saturno →</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+  <script src="planet-textures.js"></script>
+  <script src="planet-3d.js"></script>
+</body>
+</html>
