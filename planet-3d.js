@@ -123,11 +123,11 @@
     const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
     const isMobile = window.innerWidth <= 900;
-    const minScale = isMobile ? 0.38 : 0.44;
+    const minScale = isMobile ? 0.44 : 0.44;
     const scale = 1 - progress * (1 - minScale);
 
     const shiftX = isMobile ? 0 : -progress * 26;
-    const shiftY = isMobile ? -progress * 24 : -progress * 4;
+    const shiftY = isMobile ? -progress * 10 : -progress * 4;
 
     stageEl.style.setProperty('--scroll-scale', scale.toFixed(3));
     stageEl.style.setProperty('--scroll-x', `${shiftX.toFixed(2)}vw`);
