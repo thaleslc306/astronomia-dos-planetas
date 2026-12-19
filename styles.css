@@ -21,6 +21,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -29,7 +31,8 @@ body {
   background: radial-gradient(circle at top center, #141d42 0%, var(--midnight) 55%, var(--midnight-deep) 100%);
   color: var(--cream);
   line-height: 1.65;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 #starfield {
@@ -422,21 +425,11 @@ h1, h2, h3, h4 {
   object-fit: cover;
   border-radius: 50%;
   display: block;
-  animation: catalogPlanetSpin 28s linear infinite;
   transition: scale 0.35s ease;
 }
 
 .planet-card:hover .planet-card-ring img {
   scale: 1.05;
-}
-
-@keyframes catalogPlanetSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .planet-card-body h3 {
@@ -541,6 +534,7 @@ h1, h2, h3, h4 {
   inset: 0;
   z-index: 20;
   pointer-events: none;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -884,9 +878,11 @@ h1, h2, h3, h4 {
 @media (max-width: 640px) {
   .header-inner {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    padding: 0.7rem 0;
-    gap: 0.75rem;
+    justify-content: space-between;
+    padding: 0.65rem 0;
+    gap: 0.45rem 0.75rem;
   }
 
   .brand-kicker {
@@ -898,7 +894,9 @@ h1, h2, h3, h4 {
   }
 
   .main-nav {
-    gap: 0.75rem;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.85rem;
   }
 
   .main-nav a {
@@ -906,7 +904,7 @@ h1, h2, h3, h4 {
   }
 
   .experience-topbar {
-    top: 59px;
+    top: 84px;
     padding: 0.6rem 0;
   }
 
